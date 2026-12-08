@@ -1,0 +1,96 @@
+/* Same palette and panel style as chrome/userChrome.css (system25 Discord theme). */
+:root {
+    --bg-4: oklch(17.764% 0.00002 271.152);
+    --bg-3: oklch(19% 0 0);
+    --bg-1: oklch(27% 0 0);
+    --text-1: oklch(95% 0 0);
+    --text-2: oklch(85% 0 0);
+    --text-3: oklch(75% 0 0);
+    --text-4: oklch(60% 0 0);
+    --text-5: oklch(42% 0 0);
+    --hover: oklch(54% 0 0 / 0.1);
+    --cyan-1: oklch(80% 0.11 200);
+    --cyan-2: oklch(75% 0.12 200);
+    --gap: 12px;
+    --border: 2px;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg-4);
+    color: var(--text-3);
+    font: 300 14px/1.5 'IBM Plex Mono', monospace;
+    letter-spacing: -0.05ch;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12vh var(--gap) var(--gap);
+    display: grid;
+    gap: calc(var(--gap) * 2);
+}
+
+.panel {
+    position: relative;
+    border: var(--border) solid var(--bg-1);
+    padding: 14px var(--gap) var(--gap);
+    transition: border-color 0.2s ease;
+}
+.panel:hover, .panel:focus-within { border-color: var(--cyan-2); }
+.panel::before {
+    content: '┌ ' attr(data-label);
+    position: absolute;
+    top: -0.8em;
+    left: 6px;
+    padding: 0 4px;
+    background: var(--bg-4);
+    color: var(--text-4);
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+.panel:hover::before, .panel:focus-within::before { color: var(--cyan-1); }
+
+#search { display: flex; align-items: center; gap: 1ch; }
+.prompt { color: var(--cyan-2); }
+#q {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-1);
+    font: inherit;
+    font-size: 16px;
+    caret-color: var(--cyan-2);
+}
+#q::placeholder { color: var(--text-5); }
+
+ul { list-style: none; margin: 0; padding: 0; }
+a {
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    padding: 4px 6px;
+    color: var(--text-3);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+a:hover, a:focus-visible { background: var(--hover); color: var(--text-1); outline: none; }
+a img { width: 16px; height: 16px; flex: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px var(--gap); }
+.grid a span { overflow: hidden; text-overflow: ellipsis; }
+
+.tree { columns: 3 220px; column-gap: var(--gap); }
+.tree li { break-inside: avoid; }
+.tree .folder { padding: 4px 6px; color: var(--text-4); }
+.tree ul { padding-left: 2ch; border-left: 1px solid var(--bg-1); margin-left: 6px; }
+
+.empty { padding: 4px 6px; color: var(--text-5); }

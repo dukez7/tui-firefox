@@ -1,0 +1,96 @@
+/* system24 for Firefox: Settings and other everyday about: pages. Copy to <profile>/chrome/.
+   Same palette as userChrome.css. Overrides Firefox design tokens (Nova layer, purple by default). */
+
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons"),
+    url-prefix("about:config"), url-prefix("about:downloads"), url-prefix("about:logins"),
+    url-prefix("about:privatebrowsing"), url-prefix("about:profiles"), url-prefix("about:debugging"),
+    url-prefix("about:support") {
+    :root {
+        --s24-font: 'IBM Plex Mono', monospace;
+        --s24-bg-4: oklch(17.764% 0.00002 271.152);
+        --s24-bg-3: oklch(19% 0 0);
+        --s24-bg-2: oklch(23% 0 0);
+        --s24-bg-1: oklch(27% 0 0);
+        --s24-text-1: oklch(95% 0 0);
+        --s24-text-2: oklch(85% 0 0);
+        --s24-text-3: oklch(75% 0 0);
+        --s24-text-4: oklch(60% 0 0);
+        --s24-text-5: oklch(42% 0 0);
+        --s24-hover: oklch(54% 0 0 / 0.1);
+        --s24-active: oklch(54% 0 0 / 0.2);
+        --s24-cyan-1: oklch(80% 0.11 200);
+        --s24-cyan-2: oklch(75% 0.12 200);
+        --s24-cyan-3: oklch(68% 0.12 200);
+        --s24-cyan-4: oklch(62% 0.12 200);
+        --s24-cyan-5: oklch(56% 0.12 200);
+
+        --background-color-canvas: var(--s24-bg-4) !important;
+        --background-color-box: var(--s24-bg-4) !important;
+        --text-color: var(--s24-text-3) !important;
+        --text-color-deemphasized: var(--s24-text-4) !important;
+        --border-color: var(--s24-bg-1) !important;
+        --border-color-card: var(--s24-bg-1) !important;
+        --link-color: var(--s24-cyan-1) !important;
+        --link-color-hover: var(--s24-cyan-2) !important;
+        --link-color-active: var(--s24-cyan-3) !important;
+
+        --color-accent-primary: var(--s24-cyan-3) !important;
+        --color-accent-primary-hover: var(--s24-cyan-4) !important;
+        --color-accent-primary-active: var(--s24-cyan-5) !important;
+        --color-accent-primary-selected: var(--s24-cyan-3) !important;
+        --focus-outline-color: var(--s24-cyan-2) !important;
+        --button-text-color-primary: var(--s24-bg-4) !important;
+        --button-text-color-primary-hover: var(--s24-bg-4) !important;
+        --button-text-color-primary-active: var(--s24-bg-4) !important;
+        --button-background-color: transparent !important;
+        --button-background-color-hover: var(--s24-hover) !important;
+        --button-background-color-active: var(--s24-active) !important;
+        --button-border-color: var(--s24-bg-1) !important;
+        --button-border-color-hover: var(--s24-cyan-2) !important;
+        --border-color-interactive: var(--s24-bg-1) !important;
+        --border-color-interactive-hover: var(--s24-cyan-2) !important;
+        --border-color-interactive-active: var(--s24-cyan-2) !important;
+
+        /* Square everything, toggles and radios included: fits the TUI look. */
+        --border-radius-xsmall: 0px !important;
+        --border-radius-small: 0px !important;
+        --border-radius-medium: 0px !important;
+        --border-radius-large: 0px !important;
+        --border-radius-xlarge: 0px !important;
+        --border-radius-circle: 0px !important;
+        --button-border-radius: 0px !important;
+
+        /* Tables and side boxes (about:support, about:profiles): header was solid accent, cells purple-grey. */
+        --table-background-color: var(--s24-bg-4) !important;
+        --table-row-background-color: var(--s24-bg-4) !important;
+        --table-row-background-color-alternate: var(--s24-bg-3) !important;
+        --table-border-color: var(--s24-bg-1) !important;
+        --table-header-background-color: var(--s24-bg-2) !important;
+        --table-header-text-color: var(--s24-text-2) !important;
+
+        /* Info message bars (about:addons): status blue instead of Nova violet. */
+        --background-color-information: oklch(70% 0.11 250 / 0.12) !important;
+        --icon-color-information: oklch(70% 0.11 250) !important;
+
+        background: var(--s24-bg-4) !important;
+        font-weight: 300;
+        color-scheme: dark;
+    }
+
+    :root, :root * {
+        font-family: var(--s24-font) !important;
+        letter-spacing: -0.05ch !important;
+    }
+
+    /* Category list: selected item like the selected tab (active background, cyan bar on the left). */
+    moz-page-nav-button {
+        --page-nav-button-background-color-selected: var(--s24-active) !important;
+        --page-nav-button-text-color-selected: var(--s24-text-1) !important;
+        --page-nav-button-indicator-background-color: var(--s24-cyan-2) !important;
+        --page-nav-button-indicator-width: 2px !important;
+        --page-nav-button-border-radius: 0px !important;
+        --page-nav-button-border-radius-focused: 0px !important;
+    }
+
+    ::selection { background: var(--s24-cyan-2); color: var(--s24-bg-4); }
+}

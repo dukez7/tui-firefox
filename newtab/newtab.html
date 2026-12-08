@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<main>
+  <section class="panel" data-label="search">
+    <form id="search">
+      <span class="prompt" aria-hidden="true">&gt;</span>
+      <input id="q" type="text" autocomplete="off" spellcheck="false"
+             placeholder="search or type an address" aria-label="Search or type an address">
+    </form>
+  </section>
+  <section class="panel" data-label="top sites">
+    <ul id="top" class="grid"></ul>
+  </section>
+  <section class="panel" data-label="bookmarks">
+    <ul id="bookmarks" class="tree"></ul>
+  </section>
+</main>
+<script src="newtab.js"></script>
+</body>
+</html>

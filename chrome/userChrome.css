@@ -1,0 +1,396 @@
+/* system24 for Firefox: browser UI (tabs, toolbar, URL bar, menus).
+   Palette and sizes follow a customised system24 (refact0r) Discord config. Copy to <profile>/chrome/. */
+
+:root {
+    --s24-font: 'IBM Plex Mono', monospace;
+    --s24-gap: 8px;
+    --s24-border: 2px;
+    --s24-transition: 0.2s ease;
+
+    --s24-bg-4: oklch(17.764% 0.00002 271.152);
+    --s24-bg-3: oklch(19% 0 0);
+    --s24-bg-2: oklch(23% 0 0);
+    --s24-bg-1: oklch(27% 0 0);
+    --s24-text-1: oklch(95% 0 0);
+    --s24-text-2: oklch(85% 0 0);
+    --s24-text-3: oklch(75% 0 0);
+    --s24-text-4: oklch(60% 0 0);
+    --s24-text-5: oklch(42% 0 0);
+    --s24-hover: oklch(54% 0 0 / 0.1);
+    --s24-active: oklch(54% 0 0 / 0.2);
+    --s24-cyan-1: oklch(80% 0.11 200);
+    --s24-cyan-2: oklch(75% 0.12 200);
+    --s24-cyan-3: oklch(68% 0.12 200);
+    --s24-cyan-4: oklch(62% 0.12 200);
+    --s24-cyan-5: oklch(56% 0.12 200);
+    --s24-red: oklch(68% 0.15 25);
+
+    /* Firefox design-system tokens (Nova): used by the translate panel and every other moz-button,
+       moz-select and settings-style popup. They live in @layer, so these unlayered values win. */
+    --color-accent-primary: var(--s24-cyan-3) !important;
+    --color-accent-primary-hover: var(--s24-cyan-4) !important;
+    --color-accent-primary-active: var(--s24-cyan-5) !important;
+    --color-accent-primary-selected: var(--s24-cyan-3) !important;
+    --button-text-color-primary: var(--s24-bg-4) !important;
+    --button-text-color-primary-hover: var(--s24-bg-4) !important;
+    --button-text-color-primary-active: var(--s24-bg-4) !important;
+    --button-background-color: transparent !important;
+    --button-background-color-hover: var(--s24-hover) !important;
+    --button-background-color-active: var(--s24-active) !important;
+    --button-border-color: var(--s24-bg-1) !important;
+    --button-border-color-hover: var(--s24-cyan-2) !important;
+    --button-border-radius: 0px !important;
+    --border-color-interactive: var(--s24-bg-1) !important;
+    --border-color-interactive-hover: var(--s24-cyan-2) !important;
+    --border-color-interactive-active: var(--s24-cyan-2) !important;
+    --border-radius-xsmall: 0px !important;
+    --border-radius-xlarge: 0px !important;
+    --text-color: var(--s24-text-3) !important;
+    --background-color-box: var(--s24-bg-4) !important;
+
+    /* Firefox's own theme variables: overriding these survives more UI updates than selectors do. */
+    --toolbox-bgcolor: var(--s24-bg-4) !important;
+    --toolbox-bgcolor-inactive: var(--s24-bg-4) !important;
+    --toolbox-textcolor: var(--s24-text-3) !important;
+    --toolbox-textcolor-inactive: var(--s24-text-4) !important;
+    --lwt-accent-color: var(--s24-bg-4) !important;
+    --lwt-text-color: var(--s24-text-3) !important;
+    --toolbar-bgcolor: var(--s24-bg-4) !important;
+    --toolbar-color: var(--s24-text-3) !important;
+    --toolbar-field-background-color: var(--s24-bg-4) !important;
+    --toolbar-field-color: var(--s24-text-2) !important;
+    --toolbar-field-focus-background-color: var(--s24-bg-4) !important;
+    --toolbar-field-focus-color: var(--s24-text-1) !important;
+    --toolbar-field-border-color: transparent !important;
+    --toolbar-field-focus-border-color: var(--s24-cyan-2) !important;
+    --toolbarbutton-hover-background: var(--s24-hover) !important;
+    --toolbarbutton-active-background: var(--s24-active) !important;
+    --toolbarbutton-border-radius: 0 !important;
+    --tab-selected-bgcolor: var(--s24-active) !important;
+    --tab-selected-textcolor: var(--s24-text-1) !important;
+    --tab-hover-background-color: var(--s24-hover) !important;
+    --tab-border-radius: 0 !important;
+    --tab-selected-shadow: none !important;
+    --tab-loading-fill: var(--s24-cyan-2) !important;
+    --focus-outline-color: var(--s24-cyan-2) !important;
+    --input-border-color: var(--s24-bg-1) !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+
+    --arrowpanel-background: var(--s24-bg-4) !important;
+    --arrowpanel-color: var(--s24-text-3) !important;
+    --arrowpanel-border-color: var(--s24-bg-1) !important;
+    --arrowpanel-border-radius: 0 !important;
+    --arrowpanel-dimmed: var(--s24-hover) !important;
+    --arrowpanel-dimmed-further: var(--s24-active) !important;
+    --panel-separator-color: var(--s24-bg-1) !important;
+    --menu-background-color: var(--s24-bg-4) !important;
+    --menu-color: var(--s24-text-3) !important;
+    --menu-border-color: var(--s24-bg-1) !important;
+    --menuitem-hover-background-color: var(--s24-hover) !important;
+    --menu-disabled-color: var(--s24-text-5) !important;
+
+    --urlbarView-highlight-background: var(--s24-active) !important;
+    --urlbarView-highlight-color: var(--s24-text-1) !important;
+    --urlbarView-hover-background: var(--s24-hover) !important;
+    --urlbar-box-bgcolor: var(--s24-bg-4) !important;
+    --urlbar-box-hover-bgcolor: var(--s24-hover) !important;
+    --urlbar-box-active-bgcolor: var(--s24-active) !important;
+    --link-color: var(--s24-cyan-1) !important;
+    --attention-dot-color: var(--s24-cyan-2) !important;
+    --toolbar-start-end-padding: var(--s24-gap) !important;
+    /* Downloads button: done/progress ring in cyan, info/warning/severe badges in system24 status colours. */
+    --toolbarbutton-icon-fill-attention: var(--s24-cyan-2) !important;
+    --icon-color-information: oklch(70% 0.11 250) !important;
+    --icon-color-warning: oklch(77% 0.12 85) !important;
+    --icon-color-critical: var(--s24-red) !important;
+    --icon-color-success: oklch(73% 0.13 150) !important;
+    /* Sidebar and promo/account banners (☰ menu sync banner, sidebar import card): violet in Nova. */
+    --sidebar-background-color: var(--s24-bg-4) !important;
+    --sidebar-text-color: var(--s24-text-3) !important;
+    --sidebar-border-color: var(--s24-bg-1) !important;
+    --background-color-box-info: var(--s24-bg-3) !important;
+    --background-color-information: var(--s24-bg-3) !important;
+    --promo-background-color-vibrant: var(--s24-bg-3) !important;
+    --promo-border-color-vibrant: var(--s24-bg-1) !important;
+    --input-border-radius: 0px !important;
+    --input-search-border-radius: 0px !important;
+    --input-border-color: var(--s24-bg-1) !important;
+    --input-background-color: var(--s24-bg-4) !important;
+}
+
+/* ── Library window (history, bookmarks, downloads): Windows-only palette in organizer.css ── */
+#places {
+    --organizer-color: var(--s24-text-3) !important;
+    --organizer-deemphasized-color: var(--s24-text-4) !important;
+    --organizer-toolbar-background: var(--s24-bg-4) !important;
+    --organizer-pane-background: var(--s24-bg-4) !important;
+    --organizer-content-background: var(--s24-bg-4) !important;
+    --organizer-hover-background: var(--s24-hover) !important;
+    --organizer-hover-color: var(--s24-text-1) !important;
+    --organizer-selected-background: var(--s24-active) !important;
+    --organizer-selected-color: var(--s24-text-1) !important;
+    --organizer-focus-selected-background: var(--s24-active) !important;
+    --organizer-focus-selected-color: var(--s24-text-1) !important;
+    --organizer-outline-color: var(--s24-cyan-2) !important;
+    --organizer-separator-color: var(--s24-bg-1) !important;
+    --organizer-border-color: var(--s24-bg-1) !important;
+    --organizer-pane-field-border-color: var(--s24-bg-1) !important;
+    --sidebar-background-color: var(--s24-bg-4) !important;
+}
+/* Native dotted focus ring on the current row -> thin cyan line. */
+#places treechildren::-moz-tree-row(current, focus) {
+    outline: 1px solid var(--s24-cyan-2) !important;
+    outline-offset: -1px !important;
+}
+#places treecol, #places treecolpicker {
+    appearance: none !important;
+    background: var(--s24-bg-3) !important;
+    color: var(--s24-text-4) !important;
+    border-color: var(--s24-bg-1) !important;
+}
+#places #downloadsListBox, #places tree {
+    border-color: var(--s24-bg-1) !important;
+}
+
+/* Font everywhere in the browser chrome. `*` because panels (e.g. translate) reset to `font: message-box`.
+   Window controls are skipped: their icons are glyphs of the Segoe Fluent Icons font. */
+:root, :root *:not(.titlebar-button) {
+    font-family: var(--s24-font) !important;
+    letter-spacing: -0.05ch !important;
+}
+/* Light weight only on the roots, so headings and bold labels inside panels stay bold (as in system24). */
+:root, menupopup, panel, tooltip, #urlbar-input, .tab-label { font-weight: 300 !important; }
+
+/* ── Panels: each toolbar becomes a bordered box with a `┌ label` on its top edge ── */
+
+#navigator-toolbox {
+    background: var(--s24-bg-4) !important;
+    border-bottom: none !important;
+    /* Extra top room so the `┌ tabs` label is not cut by the window edge. */
+    padding: calc(var(--s24-gap) + 4px) var(--s24-gap) 0 !important;
+}
+
+/* Firefox reserves an empty drag area left of the first tab; the panel border already gives a grab area. */
+.titlebar-spacer[type="pre-tabs"] { display: none !important; }
+
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+    position: relative;
+    background: var(--s24-bg-4) !important;
+    border: var(--s24-border) solid var(--s24-bg-1) !important;
+    margin-top: var(--s24-gap) !important;
+    box-shadow: none !important;
+    /* Toolbars clip by default, which would hide the label sitting on the top border. */
+    overflow: visible !important;
+    transition: border-color var(--s24-transition);
+}
+#TabsToolbar { margin-top: 2px !important; }
+#nav-bar { padding-block: 2px !important; }
+
+#TabsToolbar:hover,
+#nav-bar:hover,
+#nav-bar:focus-within,
+#PersonalToolbar:hover {
+    border-color: var(--s24-cyan-2) !important;
+}
+
+#TabsToolbar::before,
+#nav-bar::before,
+#PersonalToolbar::before {
+    position: absolute;
+    top: calc(-0.65em - var(--s24-border));
+    left: 6px;
+    z-index: 1;
+    padding: 0 4px;
+    background: var(--s24-bg-4);
+    color: var(--s24-text-4);
+    font: 300 11px/1.2 var(--s24-font);
+    letter-spacing: -0.05ch;
+    pointer-events: none;
+    transition: color var(--s24-transition);
+}
+#TabsToolbar::before { content: '┌ tabs'; }
+#nav-bar::before { content: '┌ input'; }
+#PersonalToolbar::before { content: '┌ bookmarks'; }
+
+#TabsToolbar:hover::before,
+#nav-bar:hover::before,
+#nav-bar:focus-within::before,
+#PersonalToolbar:hover::before {
+    color: var(--s24-cyan-1);
+}
+
+/* The page itself sits in a panel too (not in fullscreen, where borders would waste space). */
+:root:not([inFullscreen], [inDOMFullscreen]) #tabbrowser-tabbox {
+    position: relative;
+    margin: var(--s24-gap) !important;
+    border: var(--s24-border) solid var(--s24-bg-1) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    overflow: hidden;
+}
+/* Sidebar panel (history, bookmarks, ...): same bordered box and `┌ label` as the toolbars. */
+#sidebar-box {
+    position: relative;
+    margin: var(--s24-gap) 0 var(--s24-gap) var(--s24-gap) !important;
+    border: var(--s24-border) solid var(--s24-bg-1) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--s24-bg-4) !important;
+    overflow: visible !important;
+    transition: border-color var(--s24-transition);
+}
+#sidebar-box:hover, #sidebar-box:focus-within { border-color: var(--s24-cyan-2) !important; }
+#sidebar-box::before {
+    content: '┌ sidebar';
+    position: absolute;
+    top: calc(-0.65em - var(--s24-border));
+    left: 6px;
+    z-index: 1;
+    padding: 0 4px;
+    background: var(--s24-bg-4);
+    color: var(--s24-text-4);
+    font: 300 11px/1.2 var(--s24-font);
+    pointer-events: none;
+}
+#sidebar-box:hover::before, #sidebar-box:focus-within::before { color: var(--s24-cyan-1); }
+#sidebar-splitter { border: none !important; background: transparent !important; width: var(--s24-gap) !important; }
+/* moz-promo redeclares its tokens on :host, so the :root values above do not reach inside it. */
+moz-promo { --promo-background-color-vibrant: var(--s24-bg-3) !important; --promo-border-color-vibrant: var(--s24-bg-1) !important; }
+
+#browser, #tabbrowser-tabpanels, #appcontent {
+    background: var(--s24-bg-4) !important;
+}
+#tabbrowser-tabpanels browser,
+.browserStack,
+.browserContainer {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ── Tabs ── */
+
+.tabbrowser-tab {
+    padding-inline: 0 !important;
+}
+.tabbrowser-tab .tab-background {
+    margin-block: 2px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border: none !important;
+}
+.tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
+    background: var(--s24-active) !important;
+}
+.tabbrowser-tab .tab-label { color: var(--s24-text-4); }
+.tabbrowser-tab:hover .tab-label { color: var(--s24-text-3); }
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-label { color: var(--s24-text-1) !important; }
+
+/* Selected tab: vertical cyan bar on its left edge, like a TUI cursor.
+   Vertical so it never runs alongside the (cyan on hover) panel border. */
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+    box-shadow: inset 2px 0 0 var(--s24-cyan-2) !important;
+}
+.tab-context-line { display: none !important; }
+
+/* Sound playing / muted: status colours only. */
+.tab-icon-overlay[soundplaying], .tab-audio-button[soundplaying] { color: var(--s24-cyan-1) !important; }
+.tab-icon-overlay[muted], .tab-audio-button[muted] { color: var(--s24-red) !important; }
+
+.tabbrowser-tab::after, .tabbrowser-tab::before { border: none !important; }
+
+/* ── URL bar ── */
+
+/* Only one cyan frame at a time: the field itself has no border. While typing, the `input` panel
+   border turns cyan; once the results open, the results box takes the cyan frame and the panel
+   goes back to grey. Firefox 162 draws the field from these variables (declared on .urlbar,
+   so the #urlbar id selector wins). */
+#urlbar {
+    --urlbar-border-radius: 0px !important;
+    --urlbarview-border-radius: 0px !important;
+    --urlbar-background-border-top-radius-open: 0px !important;
+    --urlbar-background-color: var(--s24-bg-3) !important;
+    --urlbar-background-color-focus: var(--s24-bg-3) !important;
+    --urlbar-background-border: 0px solid transparent !important;
+    --urlbar-background-border-focused: 0px solid transparent !important;
+    --urlbar-background-outline-focused: none !important;
+    --urlbar-background-border-open: var(--s24-border) solid var(--s24-cyan-2) !important;
+    --urlbar-background-box-shadow-open: none !important;
+    --urlbar-input-container-border: 0px solid transparent !important;
+    --urlbar-input-container-outline-open: none !important;
+    --urlbar-input-container-outline-open-focused: none !important;
+}
+#nav-bar:has(#urlbar[popover-open]),
+#nav-bar:has(#urlbar[popover-open]):hover {
+    border-color: var(--s24-bg-1) !important;
+}
+/* Extension pages (the new tab): hide the "Extension (name)" chip. */
+#identity-box.extensionPage { display: none !important; }
+
+#urlbar-input::placeholder { color: var(--s24-text-5) !important; opacity: 1 !important; }
+#urlbar ::selection, #searchbar ::selection {
+    background: var(--s24-cyan-2) !important;
+    color: var(--s24-bg-4) !important;
+}
+.urlbarView-row, .urlbarView-row-inner, .urlbarView-favicon { border-radius: 0 !important; }
+.urlbarView-url { color: var(--s24-cyan-1) !important; }
+
+/* ── Buttons, menus, panels ── */
+
+toolbarbutton, .toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack,
+.toolbarbutton-1 > .toolbarbutton-text {
+    border-radius: 0 !important;
+}
+.toolbarbutton-badge {
+    background: var(--s24-cyan-2) !important;
+    color: var(--s24-bg-4) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+menupopup, panel {
+    --panel-border-radius: 0 !important;
+    --panel-background: var(--s24-bg-4) !important;
+    --panel-color: var(--s24-text-3) !important;
+    --panel-border-color: var(--s24-bg-1) !important;
+    --panel-shadow: none !important;
+    --panel-padding: 4px !important;
+}
+menupopup::part(content), panel::part(content) {
+    border: var(--s24-border) solid var(--s24-bg-1) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+menu, menuitem, .subviewbutton, .panel-subview-footer-button {
+    border-radius: 0 !important;
+}
+menu:where([_moz-menuactive]:not([disabled])),
+menuitem:where([_moz-menuactive]:not([disabled])) {
+    background-color: var(--s24-hover) !important;
+    color: var(--s24-text-1) !important;
+    /* Same cursor marker as the selected tab. */
+    box-shadow: inset 2px 0 0 var(--s24-cyan-2) !important;
+}
+menuseparator::before { border-color: var(--s24-bg-1) !important; }
+
+tooltip {
+    appearance: none !important;
+    background: var(--s24-bg-3) !important;
+    color: var(--s24-text-2) !important;
+    border: 1px solid var(--s24-bg-1) !important;
+    border-radius: 0 !important;
+}
+
+/* Find bar and notification bars. */
+findbar {
+    background: var(--s24-bg-4) !important;
+    border-top: var(--s24-border) solid var(--s24-bg-1) !important;
+}
+.notificationbox-stack notification-message { border-radius: 0 !important; }

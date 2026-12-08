@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "system24 new tab",
+  "version": "1.0.1",
+  "description": "A TUI-style new tab page: search, top sites and bookmarks.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "chrome_settings_overrides": { "homepage": "newtab.html" },
+  "permissions": ["topSites", "bookmarks", "search"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "system24-newtab@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
