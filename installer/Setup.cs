@@ -112,7 +112,8 @@ static class Setup
         foreach (string f in CssFiles)
         {
             string dst = Path.Combine(chrome, f), css = Resource(f);
-            if (File.Exists(dst) && File.ReadAllText(dst) != css)
+            // Back up only the user's own CSS; an older copy of this theme would be restored on uninstall otherwise
+            if (File.Exists(dst) && File.ReadAllText(dst) != css && !(File.ReadLines(dst).FirstOrDefault() ?? "").StartsWith("/* system24 for Firefox"))
             {
                 File.Copy(dst, dst + "." + stamp + ".bak");
                 Log("  Saved your old " + f + " as " + f + "." + stamp + ".bak");
@@ -169,7 +170,9 @@ static class Setup
         string userJs = Path.Combine(prof, "user.js");
         if (File.Exists(userJs))
         {
-            var kept = File.ReadAllLines(userJs).Where(l => !ours.Contains(l)).ToList();
+            // Includes the comment lines, which a manual install copies along with the prefs
+            var ourLines = Resource("user.js").Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Trim().Length > 0).ToList();
+            var kept = File.ReadAllLines(userJs).Where(l => !ourLines.Contains(l)).ToList();
             if (kept.All(string.IsNullOrWhiteSpace)) File.Delete(userJs); else File.WriteAllLines(userJs, kept);
         }
         // Firefox copies user.js values into prefs.js, so they would stay set without this
