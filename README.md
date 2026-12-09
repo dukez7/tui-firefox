@@ -21,12 +21,28 @@ UI between releases, and the window buttons fix is Windows-only.
 
 ## Install
 
-### 1. Font
+### Quick install (Windows)
+
+1. Download `TUI-Firefox-Setup.exe` from the [latest release](../../releases/latest) and run it. The file is not
+   code-signed, so Windows SmartScreen may warn you: click **More info**, then **Run anyway**.
+2. Click **Install**. If Firefox is open, it asks you to close it first.
+3. Firefox opens and asks to add the new tab add-on. Click **Add**, then **Keep Changes** both times.
+
+The installer puts IBM Plex Mono in your Windows account, copies the CSS files into your default Firefox profile, adds
+the two prefs to `user.js` and downloads the add-on from the latest release. If the profile already has a different
+`userChrome.css` or `userContent.css`, it keeps a `.bak` copy first. It does not need admin rights.
+
+To build the installer yourself, run `installer/build.ps1`. It uses the C# compiler that comes with Windows and writes
+`dist/TUI-Firefox-Setup.exe`.
+
+### Manual install
+
+#### 1. Font
 
 Install [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (Light, Regular, Medium and Bold). It also
 covers Vietnamese. Without it, Firefox falls back to your default monospace font.
 
-### 2. Browser UI and internal pages
+#### 2. Browser UI and internal pages
 
 1. Open `about:support` in Firefox. Next to **Profile Folder**, click **Open Folder**.
 2. Close Firefox completely.
@@ -45,7 +61,7 @@ covers Vietnamese. Without it, Firefox falls back to your default monospace font
 
 Firefox reads these files only at startup, so restart it after every change to them.
 
-### 3. New tab page
+#### 3. New tab page
 
 1. Download the `.xpi` file from the [latest release](../../releases/latest).
 2. Drag it into a Firefox window and click **Add**.
@@ -55,6 +71,12 @@ The add-on is signed by Mozilla, so it installs on regular Firefox. It does not 
 when there is a new release.
 
 ## Uninstall
+
+Run `TUI-Firefox-Setup.exe` and click **Uninstall**. It removes the CSS files and puts back your old ones if it saved
+a backup. It also removes the two prefs and the add-on. The font stays installed; remove it in Windows Settings > Fonts
+if you want.
+
+To do it by hand:
 
 - Delete `userChrome.css` and `userContent.css` from the profile's `chrome` folder (or restore your backup), then
   restart Firefox.
