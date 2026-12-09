@@ -11,7 +11,7 @@ It has three parts. You can install any of them on its own.
 | Part | What it changes | File |
 |---|---|---|
 | Browser UI | Tabs, toolbars, URL bar, menus, popups, sidebar, Library window | `chrome/userChrome.css` |
-| Internal pages | Settings, Add-ons, `about:config`, Downloads, Passwords, Profiles, Debugging, Troubleshooting | `chrome/userContent.css` |
+| Internal pages | Settings, Add-ons, Firefox View, `about:config`, Downloads, Passwords, Profiles, error and crashed-tab pages, and most other `about:` pages | `chrome/userContent.css` |
 | New tab page | Replaces the new tab page and the home page with search, top sites and bookmarks | `newtab/` (signed `.xpi` in Releases) |
 
 ![New tab](screenshots/newtab.png)
@@ -32,11 +32,14 @@ covers Vietnamese. Without it, Firefox falls back to your default monospace font
 2. Close Firefox completely.
 3. Copy the `chrome` folder from this repo into the profile folder. If the profile already has a `chrome` folder with
    your own `userChrome.css` or `userContent.css`, back them up first, because these files replace them.
-4. Copy `user.js` into the profile folder. If the profile already has a `user.js`, add this line to it instead:
+4. Copy `user.js` into the profile folder. If the profile already has a `user.js`, add these lines to it instead:
 
    ```js
    user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+   user_pref("browser.theme.dark-private-windows", false);
    ```
+
+   The second line turns off Firefox's purple theme for private windows, so they use the same colours.
 
 5. Start Firefox.
 

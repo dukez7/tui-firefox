@@ -4,7 +4,20 @@
 @-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons"),
     url-prefix("about:config"), url-prefix("about:downloads"), url-prefix("about:logins"),
     url-prefix("about:privatebrowsing"), url-prefix("about:profiles"), url-prefix("about:debugging"),
-    url-prefix("about:support") {
+    url-prefix("about:support"), url-prefix("about:firefoxview"), url-prefix("about:protections"),
+    url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:httpsonlyerror"),
+    url-prefix("about:blocked"), url-prefix("about:tabcrashed"), url-prefix("about:sessionrestore"),
+    url-prefix("about:restartrequired"), url-prefix("about:welcome"), url-prefix("about:editprofile"),
+    url-prefix("about:newprofile"), url-prefix("about:deleteprofile"), url-prefix("about:policies"),
+    url-prefix("about:processes"), url-prefix("about:memory"), url-prefix("about:unloads"),
+    url-prefix("about:certificate"), url-prefix("about:crashes"), url-prefix("about:telemetry"),
+    url-prefix("about:glean"), url-prefix("about:compat"), url-prefix("about:networking"),
+    url-prefix("about:serviceworkers"), url-prefix("about:webrtc"), url-prefix("about:logging"),
+    url-prefix("about:translations"), url-prefix("about:third-party"), url-prefix("about:keyboard"),
+    url-prefix("about:loginsimportreport"), url-prefix("about:about"), url-prefix("about:buildconfig"),
+    url-prefix("about:license"), url-prefix("about:robots"),
+    url-prefix("about:mozilla"), url-prefix("about:cache"), url-prefix("about:url-classifier"),
+    url-prefix("about:sync-log"), url-prefix("about:checkerboard") {
     :root {
         --s24-font: 'IBM Plex Mono', monospace;
         --s24-bg-4: oklch(17.764% 0.00002 271.152);
@@ -42,6 +55,8 @@
         --button-text-color-primary: var(--s24-bg-4) !important;
         --button-text-color-primary-hover: var(--s24-bg-4) !important;
         --button-text-color-primary-active: var(--s24-bg-4) !important;
+        --button-background-color-primary-disabled: var(--s24-cyan-3) !important;
+        --button-border-color-primary-disabled: var(--s24-cyan-3) !important;
         --button-background-color: transparent !important;
         --button-background-color-hover: var(--s24-hover) !important;
         --button-background-color-active: var(--s24-active) !important;
@@ -72,6 +87,15 @@
         --background-color-information: oklch(70% 0.11 250 / 0.12) !important;
         --icon-color-information: oklch(70% 0.11 250) !important;
 
+        /* Firefox View: cards were purple-grey (#42414d), hover/selection from newtab tokens. */
+        --newtab-background-color: var(--s24-bg-4) !important;
+        --newtab-background-color-secondary: var(--s24-bg-3) !important;
+        --newtab-primary-action-background: var(--s24-cyan-3) !important;
+        --fxview-border: var(--s24-bg-1) !important;
+        --fxview-element-background-hover: var(--s24-hover) !important;
+        --fxview-element-background-active: var(--s24-active) !important;
+        --fxview-indicator-stroke-color-hover: var(--s24-bg-1) !important;
+
         background: var(--s24-bg-4) !important;
         font-weight: 300;
         color-scheme: dark;
@@ -93,4 +117,44 @@
     }
 
     ::selection { background: var(--s24-cyan-2); color: var(--s24-bg-4); }
+}
+
+/* Private window start page: hardcoded brand purple (#321c64, rgba(149,43,185)) and a fox-tail backdrop. */
+@-moz-document url-prefix("about:privatebrowsing") {
+    html.private body::before { display: none !important; }
+
+    content-search-handoff-ui {
+        --content-search-handoff-ui-background-color: var(--s24-bg-3) !important;
+        --content-search-handoff-ui-color: var(--s24-text-1) !important;
+        --content-search-handoff-ui-fill: var(--s24-text-3) !important;
+        --content-search-handoff-ui-caret-color: var(--s24-cyan-2) !important;
+        --content-search-handoff-ui-border-width: 2px !important;
+        --content-search-handoff-ui-unfocused-border-color: var(--s24-bg-1) !important;
+        --content-search-handoff-ui-fakefocus-border-color: var(--s24-cyan-2) !important;
+        --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent !important;
+        --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-family: var(--s24-font) !important;
+    }
+
+    /* moz-promo declares its tokens on :host, so set them on the element. */
+    moz-promo {
+        --promo-background-color: var(--s24-bg-4) !important;
+        --promo-background-color-vibrant: var(--s24-bg-4) !important;
+        --promo-border-color: var(--s24-bg-1) !important;
+        --promo-border-color-vibrant: var(--s24-bg-1) !important;
+        --promo-border: 2px solid var(--s24-bg-1) !important;
+        --promo-border-radius: 0px !important;
+        --promo-heading-text-color: var(--s24-text-1) !important;
+        --promo-heading-text-color-vibrant: var(--s24-text-1) !important;
+        --promo-message-text-color: var(--s24-text-3) !important;
+        --promo-message-text-color-vibrant: var(--s24-text-3) !important;
+    }
+
+    .promo-visible {
+        background-color: var(--s24-bg-4) !important;
+        border: 2px solid var(--s24-bg-1) !important;
+        box-shadow: none !important;
+    }
 }
