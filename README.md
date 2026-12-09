@@ -37,6 +37,8 @@ UI between releases, and the window buttons fix is Windows-only.
 5. Firefox then asks twice whether to keep the new tab page and the home page the add-on set. Click **Keep Changes**
    both times.
 
+   ![Firefox asking whether to keep the new tab change](screenshots/keep-changes.png)
+
 The installer works on your default Firefox profile. It installs IBM Plex Mono for your Windows account, copies
 `userChrome.css` and `userContent.css` into the profile, adds two prefs to `user.js` and downloads the add-on from the
 latest release. If the profile already has a `userChrome.css` or `userContent.css` of your own, it saves a `.bak` copy
