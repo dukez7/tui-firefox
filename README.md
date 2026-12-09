@@ -21,21 +21,30 @@ UI between releases, and the window buttons fix is Windows-only.
 
 ## Install
 
-### Quick install (Windows)
+### Windows installer
 
-1. Download `TUI-Firefox-Setup.exe` from the [latest release](../../releases/latest) and run it. The file is not
-   code-signed, so Windows SmartScreen may warn you: click **More info**, then **Run anyway**.
-2. Click **Install**. If Firefox is open, it asks you to close it first.
-3. Firefox opens and asks to add the new tab add-on. Click **Add**, then **Keep Changes** both times.
+1. Download `TUI-Firefox-Setup.exe` from the [latest release](../../releases/latest).
+2. Run it. The file is not code-signed, so Windows may show "Windows protected your PC". Click **More info**, then
+   **Run anyway**. The installer does not need admin rights.
+3. Click **Install**. If Firefox is open, the installer asks you to close it first. Each step shows up in the log:
 
-The installer puts IBM Plex Mono in your Windows account, copies the CSS files into your default Firefox profile, adds
-the two prefs to `user.js` and downloads the add-on from the latest release. If the profile already has a different
-`userChrome.css` or `userContent.css`, it keeps a `.bak` copy first. It does not need admin rights.
+   ![Installer after a successful install](screenshots/installer-done.png)
+
+4. Firefox opens and asks whether to add **TUI new tab**. Click **Add**.
+5. Firefox then asks twice whether to keep the new tab page and the home page the add-on set. Click **Keep Changes**
+   both times.
+
+The installer works on your default Firefox profile. It installs IBM Plex Mono for your Windows account, copies
+`userChrome.css` and `userContent.css` into the profile, adds two prefs to `user.js` and downloads the add-on from the
+latest release. If the profile already has a `userChrome.css` or `userContent.css` of your own, it saves a `.bak` copy
+before replacing it.
 
 To build the installer yourself, run `installer/build.ps1`. It uses the C# compiler that comes with Windows and writes
 `dist/TUI-Firefox-Setup.exe`.
 
 ### Manual install
+
+Use this on macOS or Linux, or to install only some of the parts.
 
 #### 1. Font
 
@@ -72,11 +81,11 @@ when there is a new release.
 
 ## Uninstall
 
-Run `TUI-Firefox-Setup.exe` and click **Uninstall**. It removes the CSS files and puts back your old ones if it saved
-a backup. It also removes the two prefs and the add-on. The font stays installed; remove it in Windows Settings > Fonts
-if you want.
+On Windows, close Firefox, run `TUI-Firefox-Setup.exe` and click **Uninstall**. It removes the CSS files and puts back
+your own ones if it saved a backup. It also removes the two prefs and the add-on. The font stays installed; remove it
+in Windows Settings > Fonts if you want.
 
-To do it by hand:
+By hand, on any system:
 
 - Delete `userChrome.css` and `userContent.css` from the profile's `chrome` folder (or restore your backup), then
   restart Firefox.
