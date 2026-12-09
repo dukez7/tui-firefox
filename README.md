@@ -31,6 +31,9 @@ UI between releases, and the window buttons fix is Windows-only.
    ![Installer after a successful install](screenshots/installer-done.png)
 
 4. Firefox opens and asks whether to add **TUI new tab**. Click **Add**.
+
+   ![Firefox asking to add TUI new tab](screenshots/addon-prompt.png)
+
 5. Firefox then asks twice whether to keep the new tab page and the home page the add-on set. Click **Keep Changes**
    both times.
 
