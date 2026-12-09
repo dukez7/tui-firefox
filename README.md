@@ -1,5 +1,12 @@
 # TUI Firefox
 
+<img src="newtab/icon-96.png" alt="TUI Firefox icon" width="96">
+
+[![Release](https://img.shields.io/github/v/release/dukez7/tui-firefox)](https://github.com/dukez7/tui-firefox/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/dukez7/tui-firefox/total)](https://github.com/dukez7/tui-firefox/releases)
+[![Firefox](https://img.shields.io/badge/Firefox-162-FF7139?logo=firefoxbrowser&logoColor=white)](https://www.mozilla.org/firefox/)
+[![License](https://img.shields.io/github/license/dukez7/tui-firefox)](LICENSE)
+
 A text-based user interface for Firefox. Square corners, 2px panel borders with `┌ label` titles, a monospace font,
 neutral greys and a cyan accent. The look comes from a customised config of
 [system24](https://github.com/refact0r/system24), refact0r's TUI-style Discord theme.

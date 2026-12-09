@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "TUI new tab",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A TUI-style new tab page: search, top sites and bookmarks.",
+  "icons": { "48": "icon-48.png", "96": "icon-96.png" },
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "chrome_settings_overrides": { "homepage": "newtab.html" },
   "permissions": ["topSites", "bookmarks", "search"],
