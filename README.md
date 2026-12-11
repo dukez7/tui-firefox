@@ -37,6 +37,10 @@ UI between releases, and the window buttons fix is Windows-only.
 
    ![Installer after a successful install](screenshots/installer-done.png)
 
+   When it finishes, a dialog lists what is left to do in Firefox:
+
+   ![Installer dialog after a successful install](screenshots/installer-installed.png)
+
 4. Firefox opens and asks whether to add **TUI new tab**. Click **Add**.
 
    ![Firefox asking to add TUI new tab](screenshots/addon-prompt.png)
