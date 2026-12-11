@@ -97,9 +97,11 @@ when there is a new release.
 
 ## Uninstall
 
-On Windows, close Firefox, run `TUI-Firefox-Setup.exe` and click **Uninstall**. It removes the CSS files and puts back
+On Windows, close Firefox, run `TUI-Firefox-Setup.exe` and click **uninstall**. It removes the CSS files and puts back
 your own ones if it saved a backup. It also removes the two prefs and the add-on. The font stays installed; remove it
 in Windows Settings > Fonts if you want.
+
+![Installer dialog after uninstalling](screenshots/installer-removed.png)
 
 By hand, on any system:
 
