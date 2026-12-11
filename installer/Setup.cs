@@ -14,7 +14,7 @@ using Microsoft.Win32;
 
 static class Setup
 {
-    const string ReleaseApi = "https://api.github.com/repos/dukez7/tui-firefox/releases/latest";
+    const string ReleaseApi = "https://api.github.com/repos/dukez7/cyan-mono-tui-new-tab/releases/latest";
     const string FontUrl = "https://github.com/google/fonts/raw/main/ofl/ibmplexmono/";
     const string AddonId = "system24-newtab@local";
     static readonly string[] CssFiles = { "userChrome.css", "userContent.css" };
