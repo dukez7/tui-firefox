@@ -1,4 +1,4 @@
-// TUI Firefox installer and uninstaller. Build with installer/build.ps1 (uses the C# 5 compiler that ships with Windows).
+// Cyan Mono installer and uninstaller. Build with installer/build.ps1 (uses the C# 5 compiler that ships with Windows).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -41,7 +41,7 @@ static class Setup
 
         var form = new Form
         {
-            Text = "TUI Firefox", ClientSize = new Size(560, 384), StartPosition = FormStartPosition.CenterScreen,
+            Text = "Cyan Mono", ClientSize = new Size(560, 384), StartPosition = FormStartPosition.CenterScreen,
             FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, BackColor = Bg, ForeColor = Fg,
             Font = MainFont, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath)
         };
@@ -69,7 +69,7 @@ static class Setup
         {
             // Firefox reads the CSS and user.js only at startup, and rewrites prefs.js while running
             while (Process.GetProcessesByName("firefox").Length > 0)
-                if (MessageBox.Show("Firefox is running. Close it, then click OK.", "TUI Firefox",
+                if (MessageBox.Show("Firefox is running. Close it, then click OK.", "Cyan Mono",
                         MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
             install.Enabled = uninstall.Enabled = false;
             log.Clear();
@@ -172,7 +172,7 @@ static class Setup
 
     static void InstalledDialog(Form owner)
     {
-        Dialog(owner, "installed", "TUI Firefox is installed", Cyan,
+        Dialog(owner, "installed", "Cyan Mono is installed", Cyan,
             "Firefox is open now. To finish:\r\n\r\n" +
             "1. Click Add on the add-on prompt.\r\n" +
             "2. Click Keep Changes both times Firefox asks.", null);
@@ -180,7 +180,7 @@ static class Setup
 
     static void RemovedDialog(Form owner)
     {
-        Dialog(owner, "removed", "TUI Firefox is removed", Color.FromArgb(85, 85, 85),
+        Dialog(owner, "removed", "Cyan Mono is removed", Color.FromArgb(85, 85, 85),
             "Firefox will use its normal look the next time it starts." +
             (restored ? "\r\n\r\nYour old userChrome.css and userContent.css were restored." : ""),
             "IBM Plex Mono stays installed. Remove it in Windows Settings > Fonts if you want.");
@@ -269,7 +269,7 @@ static class Setup
         string xpi;
         using (var web = new WebClient())
         {
-            web.Headers.Add("User-Agent", "tui-firefox-setup"); // GitHub's API rejects requests without one
+            web.Headers.Add("User-Agent", "cyan-mono-setup"); // GitHub's API rejects requests without one
             var m = Regex.Match(web.DownloadString(ReleaseApi), "\"browser_download_url\"\\s*:\\s*\"([^\"]+\\.xpi)\"");
             if (!m.Success) throw new Exception("The latest release has no .xpi file.");
             xpi = Path.Combine(Path.GetTempPath(), Path.GetFileName(m.Groups[1].Value));

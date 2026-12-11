@@ -1,15 +1,15 @@
-# TUI Firefox
+# Cyan Mono
 
-<img src="newtab/icon-96.png" alt="TUI Firefox icon" width="96">
+<img src="newtab/icon-96.png" alt="Cyan Mono icon" width="96">
 
 [![Release](https://img.shields.io/github/v/release/dukez7/cyan-mono-tui-new-tab)](https://github.com/dukez7/cyan-mono-tui-new-tab/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/dukez7/cyan-mono-tui-new-tab/total)](https://github.com/dukez7/cyan-mono-tui-new-tab/releases)
 [![Firefox](https://img.shields.io/badge/Firefox-162-FF7139?logo=firefoxbrowser&logoColor=white)](https://www.mozilla.org/firefox/)
 [![License](https://img.shields.io/github/license/dukez7/cyan-mono-tui-new-tab)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/dukez7)
 
 A text-based user interface for Firefox. Square corners, 2px panel borders with `┌ label` titles, a monospace font,
-neutral greys and a cyan accent. The look comes from a customised config of
-[system24](https://github.com/refact0r/system24), refact0r's TUI-style Discord theme.
+neutral greys and a cyan accent.
 
 ![Browser UI](screenshots/browser.png)
 
@@ -30,7 +30,7 @@ UI between releases, and the window buttons fix is Windows-only.
 
 ### Windows installer
 
-1. Download `TUI-Firefox-Setup.exe` from the [latest release](../../releases/latest).
+1. Download `Cyan-Mono-Setup.exe` from the [latest release](../../releases/latest).
 2. Run it. The file is not code-signed, so Windows may show "Windows protected your PC". Click **More info**, then
    **Run anyway**. The installer does not need admin rights.
 3. Click **install**. If Firefox is open, the installer asks you to close it first. Each step shows up in the log:
@@ -56,7 +56,7 @@ latest release. If the profile already has a `userChrome.css` or `userContent.cs
 before replacing it.
 
 To build the installer yourself, run `installer/build.ps1`. It uses the C# compiler that comes with Windows and writes
-`dist/TUI-Firefox-Setup.exe`.
+`dist/Cyan-Mono-Setup.exe`.
 
 ### Manual install
 
@@ -97,7 +97,7 @@ when there is a new release.
 
 ## Uninstall
 
-On Windows, close Firefox, run `TUI-Firefox-Setup.exe` and click **uninstall**. It removes the CSS files and puts back
+On Windows, close Firefox, run `Cyan-Mono-Setup.exe` and click **uninstall**. It removes the CSS files and puts back
 your own ones if it saved a backup. It also removes the two prefs and the add-on. The font stays installed; remove it
 in Windows Settings > Fonts if you want.
 
@@ -124,10 +124,9 @@ All colours are OKLCH. The greys have zero (or near-zero) chroma, which keeps th
 To change the accent, edit the `--s24-cyan-*` values at the top of both CSS files and the `--cyan-*` values in
 `newtab/newtab.css`.
 
-## Credits
+## Support
 
-The palette and the panel style come from [system24](https://github.com/refact0r/system24) by refact0r (MIT).
-This project is not affiliated with it.
+If you like the theme, you can buy me a coffee on [Ko-fi](https://ko-fi.com/dukez7).
 
 ## License
 
