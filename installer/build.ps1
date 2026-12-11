@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 New-Item -ItemType Directory -Force "$root\dist" | Out-Null
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize /win32icon:"$PSScriptRoot\icon.ico" `
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize /codepage:65001 /win32icon:"$PSScriptRoot\icon.ico" `
     /out:"$root\dist\TUI-Firefox-Setup.exe" `
     /r:System.Windows.Forms.dll /r:System.Drawing.dll `
     /resource:"$root\chrome\userChrome.css,userChrome.css" `

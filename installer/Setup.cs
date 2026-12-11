@@ -20,7 +20,15 @@ static class Setup
     static readonly string[] CssFiles = { "userChrome.css", "userContent.css" };
     static readonly string[] FontWeights = { "Light", "Regular", "Medium", "Bold" };
 
-    static TextBox log;
+    // The theme's colours; IBM Plex Mono may not be installed yet, so the window uses Consolas
+    static readonly Color Bg = Color.FromArgb(17, 17, 17), Fg = Color.FromArgb(217, 217, 217), Cyan = Color.FromArgb(64, 196, 212),
+        Line = Color.FromArgb(42, 42, 42), Dim = Color.FromArgb(119, 119, 119), Red = Color.FromArgb(224, 108, 117);
+    static readonly Font MainFont = new Font("Consolas", 10), LabelFont = new Font("Consolas", 8.5f);
+
+    static RichTextBox log;
+    static Label progress;
+    static int stepNo, stepTotal, stepStart = -1, stepLength;
+    static bool restored;
 
     [DllImport("gdi32.dll", CharSet = CharSet.Unicode)] static extern int AddFontResource(string file);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
@@ -31,30 +39,33 @@ static class Setup
         ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
         Application.EnableVisualStyles();
 
-        // Window in the theme's colours; IBM Plex Mono may not be installed yet, so it uses Consolas
-        Color bg = Color.FromArgb(23, 23, 23), fg = Color.FromArgb(217, 217, 217), cyan = Color.FromArgb(64, 196, 212);
         var form = new Form
         {
-            Text = "TUI Firefox", ClientSize = new Size(560, 340), StartPosition = FormStartPosition.CenterScreen,
-            FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, BackColor = bg, ForeColor = fg,
-            Font = new Font("Consolas", 10), Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath)
+            Text = "TUI Firefox", ClientSize = new Size(560, 384), StartPosition = FormStartPosition.CenterScreen,
+            FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, BackColor = Bg, ForeColor = Fg,
+            Font = MainFont, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath)
+        };
+        form.Paint += (s, e) =>
+        {
+            DrawFrame(e.Graphics, new Rectangle(16, 16, 528, 112), "setup", Line, Dim);
+            DrawFrame(e.Graphics, new Rectangle(16, 146, 528, 222), "log", Line, Dim);
         };
         var intro = new Label
         {
-            Location = new Point(16, 14), Size = new Size(528, 40),
+            Location = new Point(30, 30), Size = new Size(500, 36), ForeColor = Dim,
             Text = "Installs the theme, the IBM Plex Mono font and the new tab add-on into your default Firefox profile."
         };
-        var install = MakeButton("Install", 16, cyan);
-        var uninstall = MakeButton("Uninstall", 172, fg);
-        log = new TextBox
+        var install = MakeButton("install", new Point(30, 76), Cyan);
+        var uninstall = MakeButton("uninstall", new Point(186, 76), Fg);
+        log = new RichTextBox
         {
-            Location = new Point(16, 108), Size = new Size(528, 216), Multiline = true, ReadOnly = true,
-            ScrollBars = ScrollBars.Vertical, BackColor = Color.FromArgb(30, 30, 30), ForeColor = fg,
-            BorderStyle = BorderStyle.FixedSingle
+            Location = new Point(30, 162), Size = new Size(500, 172), ReadOnly = true, BorderStyle = BorderStyle.None,
+            ScrollBars = RichTextBoxScrollBars.Vertical, BackColor = Bg, ForeColor = Fg, DetectUrls = false
         };
-        form.Controls.AddRange(new Control[] { intro, install, uninstall, log });
+        progress = new Label { Location = new Point(30, 340), Size = new Size(500, 18), ForeColor = Cyan };
+        form.Controls.AddRange(new Control[] { intro, install, uninstall, log, progress });
 
-        Action<Action> run = async work =>
+        Action<Action, int, Action> run = async (work, steps, done) =>
         {
             // Firefox reads the CSS and user.js only at startup, and rewrites prefs.js while running
             while (Process.GetProcessesByName("firefox").Length > 0)
@@ -62,34 +73,160 @@ static class Setup
                         MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
             install.Enabled = uninstall.Enabled = false;
             log.Clear();
-            try { await Task.Run(work); }
-            catch (Exception e) { Log("Error: " + e.Message); }
+            stepNo = 0; stepTotal = steps; stepStart = -1; restored = false;
+            progress.Text = "";
+            bool ok = false;
+            try { await Task.Run(work); ok = true; }
+            catch (Exception e) { log.BeginInvoke((Action)(() => Append("error  " + e.Message + "\r\n", Red))); }
             install.Enabled = uninstall.Enabled = true;
+            if (ok) { FinishStep(); ShowDone(form, done); }
         };
-        install.Click += (s, e) => run(Install);
-        uninstall.Click += (s, e) => run(Uninstall);
+        install.Click += (s, e) => run(Install, 4, () => InstalledDialog(form));
+        uninstall.Click += (s, e) => run(Uninstall, 3, () => RemovedDialog(form));
 
         Application.Run(form);
     }
 
-    static Button MakeButton(string text, int x, Color color)
+    static Button MakeButton(string text, Point at, Color color)
     {
-        var b = new Button { Text = text, Location = new Point(x, 60), Size = new Size(140, 34), FlatStyle = FlatStyle.Flat, ForeColor = color };
-        b.FlatAppearance.BorderColor = color;
+        var b = new Button { Text = text, Location = at, Size = new Size(140, 34), FlatStyle = FlatStyle.Flat, ForeColor = color, Cursor = Cursors.Hand };
+        b.FlatAppearance.BorderColor = color == Fg ? Line : color;
+        b.FlatAppearance.BorderSize = 2;
+        b.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 28, 28);
+        b.FlatAppearance.MouseDownBackColor = Color.FromArgb(36, 36, 36);
         return b;
+    }
+
+    // A 2px panel with a "┌ label" title sitting on its top edge, like the new tab page
+    static void DrawFrame(Graphics g, Rectangle r, string label, Color border, Color text)
+    {
+        using (var pen = new Pen(border, 2) { Alignment = System.Drawing.Drawing2D.PenAlignment.Inset })
+            g.DrawRectangle(pen, r);
+        string s = "┌ " + label;
+        Size size = TextRenderer.MeasureText(g, s, LabelFont, Size.Empty, TextFormatFlags.NoPadding);
+        var at = new Point(r.X + 8, r.Y + 1 - size.Height / 2);
+        using (var brush = new SolidBrush(Bg)) g.FillRectangle(brush, at.X - 4, at.Y, size.Width + 8, size.Height);
+        TextRenderer.DrawText(g, s, LabelFont, at, text, TextFormatFlags.NoPadding);
+    }
+
+    static void Append(string text, Color color)
+    {
+        log.SelectionStart = log.TextLength;
+        log.SelectionLength = 0;
+        log.SelectionColor = color;
+        log.AppendText(text);
+        log.ScrollToCaret();
     }
 
     static void Log(string text)
     {
-        log.BeginInvoke((Action)(() => log.AppendText(text + "\r\n")));
+        log.BeginInvoke((Action)(() => Append(text + "\r\n", Fg)));
+    }
+
+    // Shows ".." on the running step and turns the previous one into "ok"
+    static void Step(string text)
+    {
+        log.BeginInvoke((Action)(() =>
+        {
+            FinishStep();
+            stepStart = log.TextLength;
+            stepLength = text.Length + 4;
+            Append("..  " + text + "\r\n", Dim);
+            stepNo++;
+            UpdateProgress(stepNo - 1);
+        }));
+    }
+
+    static void FinishStep()
+    {
+        if (stepStart < 0) return;
+        log.Select(stepStart, stepLength);
+        log.SelectionColor = Fg;
+        log.Select(stepStart, 2);
+        log.SelectedText = "ok";
+        log.Select(stepStart, 2);
+        log.SelectionColor = Cyan;
+        log.Select(log.TextLength, 0);
+        stepStart = -1;
+        UpdateProgress(stepNo);
+    }
+
+    static void UpdateProgress(int done)
+    {
+        const int width = 28;
+        int filled = stepTotal == 0 ? 0 : width * done / stepTotal;
+        progress.Text = new string('█', filled) + new string('░', width - filled) + "  " + done + "/" + stepTotal;
+    }
+
+    static void ShowDone(Form owner, Action dialog)
+    {
+        // Dims the main window behind the dialog
+        var scrim = new Form
+        {
+            FormBorderStyle = FormBorderStyle.None, BackColor = Color.Black, Opacity = 0.55, ShowInTaskbar = false,
+            StartPosition = FormStartPosition.Manual, Bounds = owner.Bounds
+        };
+        scrim.Show(owner);
+        try { dialog(); } finally { scrim.Close(); owner.Activate(); }
+    }
+
+    static void InstalledDialog(Form owner)
+    {
+        Dialog(owner, "installed", "TUI Firefox is installed", Cyan,
+            "Firefox is open now. To finish:\r\n\r\n" +
+            "1. Click Add on the add-on prompt.\r\n" +
+            "2. Click Keep Changes both times Firefox asks.", null);
+    }
+
+    static void RemovedDialog(Form owner)
+    {
+        Dialog(owner, "removed", "TUI Firefox is removed", Color.FromArgb(85, 85, 85),
+            "Firefox will use its normal look the next time it starts." +
+            (restored ? "\r\n\r\nYour old userChrome.css and userContent.css were restored." : ""),
+            "IBM Plex Mono stays installed. Remove it in Windows Settings > Fonts if you want.");
+    }
+
+    static void Dialog(Form owner, string label, string title, Color border, string body, string note)
+    {
+        const int w = 420, pad = 20;
+        // The strip above the border is see-through, so the frame's title can sit on the top edge
+        Color key = Color.FromArgb(255, 0, 255);
+        var dlg = new Form
+        {
+            FormBorderStyle = FormBorderStyle.None, BackColor = Bg, ForeColor = Fg, Font = MainFont, ShowInTaskbar = false,
+            StartPosition = FormStartPosition.Manual, TransparencyKey = key, Text = title, KeyPreview = true
+        };
+        var heading = new Label { Text = title, Font = new Font("Consolas", 12), ForeColor = Color.FromArgb(238, 238, 238), AutoSize = true, Location = new Point(pad, 30) };
+        var text = new Label { Text = body, AutoSize = true, MaximumSize = new Size(w - 2 * pad, 0), Location = new Point(pad, 62) };
+        dlg.Controls.AddRange(new Control[] { heading, text });
+        int y = 62 + text.PreferredSize.Height;
+        if (note != null)
+        {
+            var dim = new Label { Text = note, ForeColor = Dim, AutoSize = true, MaximumSize = new Size(w - 2 * pad, 0), Location = new Point(pad, y + 14) };
+            dlg.Controls.Add(dim);
+            y += 14 + dim.PreferredSize.Height;
+        }
+        var ok = MakeButton("ok", new Point(w - pad - 100, y + 20), border == Cyan ? Cyan : Fg);
+        ok.Width = 100;
+        ok.DialogResult = DialogResult.OK;
+        dlg.Controls.Add(ok);
+        dlg.AcceptButton = dlg.CancelButton = ok;
+        dlg.ClientSize = new Size(w, y + 20 + 34 + pad);
+        dlg.Location = new Point(owner.Left + (owner.Width - w) / 2, owner.Top + (owner.Height - dlg.Height) / 2);
+        dlg.Paint += (s, e) =>
+        {
+            using (var brush = new SolidBrush(key)) e.Graphics.FillRectangle(brush, 0, 0, w, 8);
+            DrawFrame(e.Graphics, new Rectangle(0, 8, w, dlg.ClientSize.Height - 8), label, border, border == Cyan ? Cyan : Color.FromArgb(153, 153, 153));
+        };
+        dlg.ShowDialog(owner);
     }
 
     static void Install()
     {
         string prof = DefaultProfile();
-        Log("Profile: " + prof);
+        Log("profile  " + prof);
 
-        Log("Installing IBM Plex Mono...");
+        Step("IBM Plex Mono");
         string fontDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Windows\Fonts");
         string sysFonts = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
         Directory.CreateDirectory(fontDir);
@@ -105,7 +242,7 @@ static class Setup
             }
         PostMessage((IntPtr)0xffff, 0x001D, IntPtr.Zero, IntPtr.Zero); // WM_FONTCHANGE to all windows
 
-        Log("Copying userChrome.css and userContent.css...");
+        Step("userChrome.css, userContent.css");
         string chrome = Path.Combine(prof, "chrome");
         Directory.CreateDirectory(chrome);
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
@@ -116,19 +253,19 @@ static class Setup
             if (File.Exists(dst) && File.ReadAllText(dst) != css && !(File.ReadLines(dst).FirstOrDefault() ?? "").StartsWith("/* system24 for Firefox"))
             {
                 File.Copy(dst, dst + "." + stamp + ".bak");
-                Log("  Saved your old " + f + " as " + f + "." + stamp + ".bak");
+                Log("    saved your old " + f + " as " + f + "." + stamp + ".bak");
             }
             File.WriteAllText(dst, css);
         }
 
-        Log("Updating user.js...");
+        Step("user.js");
         string userJs = Path.Combine(prof, "user.js");
         var existing = File.Exists(userJs) ? File.ReadAllLines(userJs) : new string[0];
         var missing = OurPrefLines().Where(l => !existing.Contains(l)).ToList();
         // Leading blank line guards against an existing file that does not end with a newline
         if (missing.Count > 0) File.AppendAllLines(userJs, new[] { "" }.Concat(missing));
 
-        Log("Downloading the new tab add-on...");
+        Step("new tab add-on");
         string xpi;
         using (var web = new WebClient())
         {
@@ -141,16 +278,14 @@ static class Setup
 
         // Opening the signed .xpi makes Firefox show its normal install prompt; add-ons cannot be installed silently
         Process.Start("firefox", new Uri(xpi).AbsoluteUri);
-        Log("");
-        Log("Done. In Firefox, click Add, then Keep Changes both times it asks.");
     }
 
     static void Uninstall()
     {
         string prof = DefaultProfile();
-        Log("Profile: " + prof);
+        Log("profile  " + prof);
 
-        Log("Removing userChrome.css and userContent.css...");
+        Step("remove userChrome.css, userContent.css");
         string chrome = Path.Combine(prof, "chrome");
         foreach (string f in CssFiles)
         {
@@ -161,11 +296,12 @@ static class Setup
             if (bak != null)
             {
                 File.Move(bak, dst);
-                Log("  Restored your " + f + " from " + Path.GetFileName(bak));
+                Log("    restored your " + f + " from " + Path.GetFileName(bak));
+                restored = true;
             }
         }
 
-        Log("Removing the prefs...");
+        Step("remove the prefs");
         var ours = OurPrefLines().ToList();
         string userJs = Path.Combine(prof, "user.js");
         if (File.Exists(userJs))
@@ -183,13 +319,11 @@ static class Setup
             File.WriteAllLines(prefsJs, File.ReadAllLines(prefsJs).Where(l => !names.Any(l.StartsWith)));
         }
 
-        Log("Removing the new tab add-on...");
+        Step("remove the new tab add-on");
         // Firefox notices the missing file at its next start and drops the add-on and its new tab override
         string xpi = Path.Combine(prof, "extensions", AddonId + ".xpi");
         if (File.Exists(xpi)) File.Delete(xpi);
 
-        Log("");
-        Log("Done. IBM Plex Mono stays installed; remove it in Windows Settings > Fonts if you want.");
     }
 
     static IEnumerable<string> OurPrefLines()
