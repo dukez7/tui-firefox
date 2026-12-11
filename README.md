@@ -33,7 +33,7 @@ UI between releases, and the window buttons fix is Windows-only.
 1. Download `TUI-Firefox-Setup.exe` from the [latest release](../../releases/latest).
 2. Run it. The file is not code-signed, so Windows may show "Windows protected your PC". Click **More info**, then
    **Run anyway**. The installer does not need admin rights.
-3. Click **Install**. If Firefox is open, the installer asks you to close it first. Each step shows up in the log:
+3. Click **install**. If Firefox is open, the installer asks you to close it first. Each step shows up in the log:
 
    ![Installer after a successful install](screenshots/installer-done.png)
 
